@@ -1,6 +1,6 @@
 import React, { Component } from "react";
 import  "./TableComponent.css";
-import { FaEdit, FaTrash, FaCheckCircle, FaTimesCircle,FaCalendarAlt  } from "react-icons/fa";
+import { FaEdit, FaTrash, FaCheckCircle, FaTimesCircle  } from "react-icons/fa";
 
 class TableComponent extends Component {
   state = {
@@ -59,7 +59,7 @@ class TableComponent extends Component {
   if (formattedDate) {
     const d = new Date(formattedDate);
     if (!isNaN(d.getTime())) {
-      formattedDate = d.toISOString().split("T")[0]; // YYYY-MM-DD
+      formattedDate = d.toISOString().split("T")[0]; 
     }
   }
   this.setState({
@@ -148,7 +148,7 @@ formatDateToInput = (dateString) => {
   const date = new Date(dateString);
   if (isNaN(date)) return "";
 
-  return date.toISOString().split("T")[0]; // yyyy-mm-dd
+  return date.toISOString().split("T")[0]; 
 };
  
 
@@ -234,10 +234,10 @@ formatDateToInput = (dateString) => {
           </tbody>
         </table>
       </div>
-{/* PAGINATION */}
+
 <div className="pagination-container">
 
-  {/* Showing entries */}
+ 
   <div className="showing-text">
     Showing {(this.state.currentPage - 1) * this.state.pageSize + 1}
     {" "}to{" "}
@@ -246,7 +246,7 @@ formatDateToInput = (dateString) => {
     {this.state.data.length} entries
   </div>
 
-  {/* Page size dropdown */}
+ 
   <select
     className="page-size"
     value={this.state.pageSize}
@@ -257,9 +257,9 @@ formatDateToInput = (dateString) => {
     <option value={50}>50</option>
   </select>
 
-  {/* Page buttons */}
+ 
   <div className="pagination-buttons">
-    {/* Prev */}
+ 
     <button
       disabled={this.state.currentPage === 1}
       onClick={() => this.changePage(this.state.currentPage - 1)}
@@ -267,7 +267,6 @@ formatDateToInput = (dateString) => {
       {"<"}
     </button>
 
-    {/* Page numbers */}
     {Array.from(
       { length: Math.ceil(this.state.data.length / this.state.pageSize) },
       (_, i) => i + 1
